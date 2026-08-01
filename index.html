@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div><strong>StudentHub</strong><span>Management System</span></div>
+      </div>
+      <nav>
+        <a class="nav-link active" href="#dashboard" data-section="dashboard">⌂ <span>Dashboard</span></a>
+        <a class="nav-link" href="#students" data-section="students">♙ <span>Students</span></a>
+        <a class="nav-link" href="#attendance" data-section="attendance">✓ <span>Attendance</span></a>
+        <a class="nav-link" href="#courses" data-section="courses">▣ <span>Courses</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="mini-profile"><div class="avatar">AD</div><div><b>Admin</b><small>Administrator</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <button class="menu-btn" id="menuBtn">☰</button>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Overview of your student management system</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" title="Notifications">🔔</button>
+          <button class="profile-btn"><span class="avatar small">AD</span> Admin ▾</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page-section active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon blue">♙</div><div><span>Total Students</span><strong id="totalStudents">0</strong><small>↑ 8% this semester</small></div></div>
+          <div class="stat-card"><div class="stat-icon green">✓</div><div><span>Present Today</span><strong id="presentToday">0</strong><small>Attendance recorded</small></div></div>
+          <div class="stat-card"><div class="stat-icon purple">▣</div><div><span>Total Courses</span><strong id="totalCourses">0</strong><small>Active courses</small></div></div>
+          <div class="stat-card"><div class="stat-icon orange">★</div><div><span>Avg. Attendance</span><strong id="avgAttendance">0%</strong><small>Across all students</small></div></div>
+        </div>
+
+        <div class="content-grid">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Recent Students</h2><p>Recently added students</p></div><button class="text-btn" data-goto="students">View all →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Course</th><th>Status</th></tr></thead><tbody id="recentStudents"></tbody></table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>Quick Actions</h2><p>Manage your institute</p></div></div>
+            <div class="quick-actions">
+              <button data-action="add"><span>＋</span><b>Add Student</b><small>Register a new student</small></button>
+              <button data-goto="attendance"><span>✓</span><b>Mark Attendance</b><small>Update today's attendance</small></button>
+              <button data-goto="courses"><span>▣</span><b>Manage Courses</b><small>View available courses</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="students" class="page-section">
+        <div class="section-toolbar">
+          <div><h2>Students</h2><p>Manage student records</p></div>
+          <button class="primary-btn" data-action="add">＋ Add Student</button>
+        </div>
+        <div class="panel">
+          <div class="filters"><input id="searchInput" type="search" placeholder="Search by name, roll number or course..."><select id="courseFilter"><option value="">All Courses</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Email</th><th>Course</th><th>Year</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="attendance" class="page-section">
+        <div class="section-toolbar">
+          <div><h2>Attendance</h2><p>Mark and monitor student attendance</p></div>
+          <input class="date-input" id="attendanceDate" type="date">
+        </div>
+        <div class="panel">
+          <div class="attendance-summary"><div><b id="attPresent">0</b><span>Present</span></div><div><b id="attAbsent">0</b><span>Absent</span></div><div><b id="attPercent">0%</b><span>Attendance</span></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Course</th><th>Attendance</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+          <button class="primary-btn save-btn" id="saveAttendance">Save Attendance</button>
+        </div>
+      </section>
+
+      <section id="courses" class="page-section">
+        <div class="section-toolbar"><div><h2>Courses</h2><p>Available academic programs</p></div></div>
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="studentModal">
+    <div class="modal-box">
+      <div class="modal-head"><div><h2>Add New Student</h2><p>Enter student information below.</p></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="studentForm">
+        <div class="form-grid">
+          <label>Full Name<input name="name" required placeholder="e.g. Aanya Sharma"></label>
+          <label>Roll Number<input name="roll" required placeholder="e.g. IT2026001"></label>
+          <label>Email<input name="email" type="email" required placeholder="student@example.com"></label>
+          <label>Course<select name="course" id="courseSelect" required></select></label>
+          <label>Year<select name="year"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label>
+          <label>Phone<input name="phone" placeholder="+91 9876543210"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button class="primary-btn">Add Student</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
